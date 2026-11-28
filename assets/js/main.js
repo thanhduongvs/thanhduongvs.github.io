@@ -215,6 +215,35 @@
     h.appendChild(a);
   });
 
+  // Game nhúng trong bài (_includes/game-embed.html): chỉ tải game khi người đọc bấm "Chơi"
+  document.querySelectorAll('.game-embed').forEach(function (box) {
+    var frame = box.querySelector('.game-frame');
+    var play = box.querySelector('.game-play');
+    var fsBtn = box.querySelector('.game-fs');
+    if (!frame || !play) return;
+    var canFs = !!(frame.requestFullscreen || frame.webkitRequestFullscreen);
+    play.addEventListener('click', function () {
+      var ifr = document.createElement('iframe');
+      ifr.src = box.getAttribute('data-src');
+      ifr.title = box.getAttribute('data-title') || 'Game';
+      ifr.setAttribute('allow', 'fullscreen; autoplay; gamepad');
+      ifr.setAttribute('allowfullscreen', '');
+      frame.textContent = '';
+      frame.appendChild(ifr);
+      box.classList.add('playing');
+      ifr.addEventListener('load', function () { try { ifr.focus(); } catch (e) {} });
+      if (fsBtn && canFs) fsBtn.hidden = false;
+    });
+    if (fsBtn) {
+      fsBtn.addEventListener('click', function () {
+        var req = frame.requestFullscreen || frame.webkitRequestFullscreen;
+        if (req) req.call(frame);
+        var ifr = frame.querySelector('iframe');
+        if (ifr) ifr.focus();
+      });
+    }
+  });
+
   // Tìm kiếm (chỉ chạy ở trang /tim-kiem/)
   var input = document.getElementById('search-input');
   if (!input || !window.SEARCH_INDEX_URL) return;

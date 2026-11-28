@@ -89,4 +89,5 @@ project:
   description: "Các dự án hoàn chỉnh: từ ý tưởng, phần cứng, firmware đến sản phẩm."
 game:
   name: "Game"
+  thumb: thumb-game.svg
   description: "Game và giải trí trên phần cứng nhúng."

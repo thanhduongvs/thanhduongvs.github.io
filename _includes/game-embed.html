@@ -1,0 +1,24 @@
+{%- comment -%}
+  Nhúng một game web (Godot, Unity WebGL, HTML5…) vào bài viết. Game chỉ tải khi người đọc bấm "Chơi".
+  Dùng:
+    include game-embed.html src="/assets/games/ten-game/" title="Tên game" poster="/assets/games/ten-game/anh.png" size="47 MB"
+  (đặt trong cặp ngoặc nhọn-phần trăm như mọi lệnh include của Jekyll)
+  src     : thư mục (hoặc file .html) của game, bắt buộc
+  title   : tên game
+  poster  : ảnh nhỏ hiện trên nút Chơi (tuỳ chọn)
+  size    : dung lượng tải về, để người đọc biết trước (tuỳ chọn)
+  ratio   : tỉ lệ khung, mặc định 16 / 9
+{%- endcomment -%}
+<figure class="game-embed" data-src="{{ include.src | relative_url }}" data-title="{{ include.title | default: 'Game' | escape }}">
+<div class="game-frame" style="aspect-ratio: {{ include.ratio | default: '16 / 9' }}">
+<button class="game-play" type="button">
+{%- if include.poster -%}<img src="{{ include.poster | relative_url }}" alt="" width="96" height="96">{%- endif -%}
+<span class="game-play-label">▶ Chơi{% if include.title %} {{ include.title | escape }}{% endif %}</span>
+{%- if include.size -%}<small>Tải khoảng {{ include.size }} khi bấm chơi</small>{%- endif -%}
+</button>
+</div>
+<figcaption class="game-bar">
+<button type="button" class="game-fs" hidden>⛶ Toàn màn hình</button>
+<a href="{{ include.src | relative_url }}" target="_blank" rel="noopener">Mở trong tab mới ↗</a>
+</figcaption>
+</figure>
