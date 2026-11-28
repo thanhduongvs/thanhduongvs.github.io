@@ -1,4 +1,4 @@
-# Blog "Ghi chép phần cứng" — Jekyll cho GitHub Pages
+# Blog "Embedded Notes" — Jekyll cho GitHub Pages
 
 Giao diện blog 2 cột: menu trên cùng, danh sách bài có ảnh đại diện, thanh bên có danh mục, bài mới, lưu trữ theo tháng và ô tìm kiếm. Có sẵn: phân trang, tô màu code + nút "Sao chép", tìm kiếm không dấu, **chế độ tối**, **bình luận** (giscus hoặc Disqus), **loạt bài**, **thống kê lượt xem** (GoatCounter), RSS, sitemap, thẻ SEO, giao diện điện thoại.
 

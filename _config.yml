@@ -2,11 +2,11 @@
 #  Cấu hình blog — sửa các dòng có dấu  <-- SỬA
 # ============================================================
 
-title: "Ghi chép phần cứng"                         # <-- SỬA: tên blog
+title: "Embedded Notes"                         # <-- SỬA: tên blog
 tagline: "STM32 · ESP32 · Zephyr · PCB · Embedded Linux · Yocto"   # <-- SỬA: dòng mô tả ngắn dưới tên
 description: "Ghi chép về vi điều khiển STM32/ESP32, Zephyr RTOS, thiết kế PCB, Embedded Linux và Yocto."
 author: "Thanh Duong"                           # <-- SỬA
-github_username: "tenban"                           # <-- SỬA: tên tài khoản GitHub
+github_username: "thanhduongvs"                           # <-- SỬA: tên tài khoản GitHub
 email: ""                                           # tuỳ chọn
 
 # Nếu repo tên là  tenban.github.io  → để baseurl: ""
