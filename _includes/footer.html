@@ -1,0 +1,17 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© {{ site.time | date: "%Y" }} {{ site.author }}. Nội dung có thể trích dẫn khi ghi rõ nguồn.</p>
+    <p>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      {% if site.github_username %} · <a href="https://github.com/{{ site.github_username }}">GitHub</a>{% endif %}
+      · Chạy bằng Jekyll trên GitHub Pages
+    </p>
+    {% assign f_gc = site.analytics.goatcounter | default: "" %}
+    {% if f_gc != "" and site.analytics.show_views != false %}<p class="site-views" data-path="TOTAL" hidden>Tổng lượt xem: <span class="pv-num"></span></p>{% endif %}
+  </div>
+</footer>
+<a href="#" class="to-top" aria-label="Lên đầu trang">↑</a>
+{% include comments-enabled.html %}
+{% if comments_on and site.comments.provider == "disqus" %}
+<script id="dsq-count-scr" src="https://{{ site.comments.disqus.shortname }}.disqus.com/count.js" async></script>
+{% endif %}

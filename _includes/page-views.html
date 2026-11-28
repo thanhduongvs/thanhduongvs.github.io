@@ -1,0 +1,12 @@
+{%- comment -%}
+  Ô "N lượt xem" cho một bài. JavaScript (assets/js/main.js) lấy số từ GoatCounter.
+  Dùng: include page-views.html url=p.url
+{%- endcomment -%}
+{%- assign pv_gc = site.analytics.goatcounter | default: "" -%}
+{%- if pv_gc != "" and site.analytics.show_views != false -%}
+<span class="pageviews" data-path="{{ include.url | relative_url }}" hidden>
+  <span class="dot">·</span>
+  <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 3C4.4 3 1.6 5.3.5 8c1.1 2.7 3.9 5 7.5 5s6.4-2.3 7.5-5C14.4 5.3 11.6 3 8 3zm0 8.2A3.2 3.2 0 118 4.8a3.2 3.2 0 010 6.4zm0-1.7a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg>
+  <span class="pv-num">0</span> lượt xem
+</span>
+{%- endif -%}

@@ -1,0 +1,24 @@
+# Danh mục: khoá (dùng trong front matter bài viết) → tên hiển thị + mô tả.
+# Thứ tự ở đây = thứ tự trong thanh bên.
+# Muốn thêm danh mục mới:
+#   1) thêm một mục ở đây
+#   2) copy file danh-muc/stm32.md thành danh-muc/<khoa>.md và sửa "category:", "permalink:"
+#   3) (tuỳ chọn) thêm ảnh assets/img/thumb-<khoa>.svg và mục menu trong navigation.yml
+stm32:
+  name: "STM32"
+  description: "Vi điều khiển STM32: HAL/LL, ngoại vi, DMA, ngắt, thiết kế board và firmware."
+esp32:
+  name: "ESP32"
+  description: "ESP32 / ESP32-S3: ESP-IDF, Wi-Fi, BLE, gán chân, tiết kiệm năng lượng."
+zephyr:
+  name: "Zephyr RTOS"
+  description: "Zephyr RTOS: west, devicetree, Kconfig, driver, thread và đồng bộ."
+pcb:
+  name: "PCB & phần cứng"
+  description: "Schematic, PCB layout, chọn linh kiện, mạch nguồn, EMC/ESD và review thiết kế."
+embedded-linux:
+  name: "Embedded Linux"
+  description: "Linux nhúng: bootloader, kernel, device tree, driver, rootfs."
+yocto:
+  name: "Yocto"
+  description: "Yocto Project: layer, recipe, BitBake, BSP, image và SDK."

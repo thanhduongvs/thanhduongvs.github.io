@@ -1,0 +1,37 @@
+{% assign p = include.post %}
+{% assign first_cat = p.categories | first %}
+{% if p.image %}
+  {% assign thumb = p.image | relative_url %}
+{% elsif first_cat %}
+  {% assign thumb = '/assets/img/thumb-' | append: first_cat | append: '.svg' | relative_url %}
+{% else %}
+  {% assign thumb = '/assets/img/thumb-default.svg' | relative_url %}
+{% endif %}
+{% assign words = p.content | strip_html | number_of_words %}
+{% assign mins = words | divided_by: 250 | plus: 1 %}
+<article class="card">
+  <a class="card-thumb" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ thumb }}" alt="" loading="lazy" width="320" height="200">
+  </a>
+  <div class="card-body">
+    <div class="crumbs">
+      {% for c in p.categories %}
+        {% assign info = site.data.categories[c] %}
+        <a href="{{ '/danh-muc/' | append: c | append: '/' | relative_url }}">{% if info %}{{ info.name }}{% else %}{{ c }}{% endif %}</a>{% unless forloop.last %}<span class="sep">/</span>{% endunless %}
+      {% endfor %}
+    </div>
+    {% if p.series %}<a class="series-badge" href="{{ '/loat-bai/' | relative_url }}#{{ p.series | slugify: 'latin' }}">Loạt bài: {{ p.series }}</a>{% endif %}
+    <h2 class="card-title"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
+    <div class="meta">
+      <span>{{ p.author | default: site.author }}</span>
+      <span class="dot">·</span>
+      <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%d/%m/%Y" }}</time>
+      <span class="dot">·</span>
+      <span>{{ mins }} phút đọc</span>
+      {% include page-views.html url=p.url %}
+      {% include comment-link.html post=p %}
+    </div>
+    <p class="excerpt">{% if p.description %}{{ p.description }}{% else %}{{ p.excerpt | strip_html | strip_newlines | truncatewords: 45, "…" }}{% endif %}</p>
+    <a class="more" href="{{ p.url | relative_url }}">Đọc tiếp →</a>
+  </div>
+</article>

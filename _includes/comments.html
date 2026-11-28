@@ -1,0 +1,35 @@
+{% comment %}
+  Khung bình luận. JavaScript trong assets/js/main.js sẽ nạp giscus hoặc Disqus
+  khi người đọc cuộn tới gần, và đổi màu theo chế độ sáng / tối.
+{% endcomment %}
+{% include comments-enabled.html %}
+{% assign cfg = site.comments %}
+{% assign provider = cfg.provider %}
+
+{% if comments_on and page.comments != false %}
+<section class="comments" id="binh-luan"
+  data-provider="{{ provider }}"
+  {% if provider == "giscus" %}
+  data-repo="{{ cfg.giscus.repo }}"
+  data-repo-id="{{ cfg.giscus.repo_id }}"
+  data-category="{{ cfg.giscus.category }}"
+  data-category-id="{{ cfg.giscus.category_id }}"
+  data-light-theme="{{ cfg.giscus.light_theme | default: 'light' }}"
+  data-dark-theme="{{ cfg.giscus.dark_theme | default: 'transparent_dark' }}"
+  data-reactions="{% if cfg.giscus.reactions == false %}0{% else %}1{% endif %}"
+  {% else %}
+  data-shortname="{{ cfg.disqus.shortname }}"
+  data-url="{{ page.url | absolute_url }}"
+  data-identifier="{{ page.url }}"
+  {% endif %}>
+  <h2>Bình luận</h2>
+  {% if provider == "giscus" %}
+    <p class="comments-note">Đăng nhập GitHub để bình luận. Có thể dùng Markdown và chèn code.</p>
+  {% endif %}
+  <div class="comments-frame">
+    {% if provider == "disqus" %}<div id="disqus_thread"></div>{% endif %}
+    <p class="comments-loading">Đang tải bình luận…</p>
+  </div>
+  <noscript>Cần bật JavaScript để xem bình luận.</noscript>
+</section>
+{% endif %}

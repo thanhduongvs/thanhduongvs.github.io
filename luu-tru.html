@@ -1,0 +1,26 @@
+---
+layout: default
+title: Lưu trữ
+permalink: /luu-tru/
+---
+<header class="section-head">
+  <p class="section-kicker">Lưu trữ</p>
+  <h1>Tất cả bài viết</h1>
+  <p>{{ site.posts | size }} bài, xếp theo tháng.</p>
+</header>
+
+{% assign months = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m'" %}
+{% for m in months %}
+  {% assign first = m.items | first %}
+  <section class="archive-month" id="thang-{{ m.name }}">
+    <h2>Tháng {{ first.date | date: "%m/%Y" }}</h2>
+    <ul>
+      {% for p in m.items %}
+        <li>
+          <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%d/%m" }}</time>
+          <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endfor %}

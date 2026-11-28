@@ -1,0 +1,27 @@
+{%- comment -%}
+  Khung mục lục loạt bài. Bài nào có  series: "Tên loạt bài"  trong front matter
+  sẽ hiện danh sách các phần cùng loạt, xếp theo ngày đăng (cũ → mới).
+{%- endcomment -%}
+{%- if page.series -%}
+{%- assign s_posts = site.posts | where: "series", page.series | sort: "date" -%}
+{%- assign s_total = s_posts | size -%}
+{%- for p in s_posts -%}{%- if p.url == page.url -%}{%- assign s_index = forloop.index -%}{%- endif -%}{%- endfor -%}
+<details class="series-box" open>
+  <summary>
+    <span class="series-kicker">Loạt bài · Phần {{ s_index }}/{{ s_total }}</span>
+    <span class="series-name">{{ page.series }}</span>
+  </summary>
+  <ol>
+    {%- for p in s_posts %}
+    <li{% if p.url == page.url %} class="current"{% endif %}>
+      {%- if p.url == page.url -%}
+        <span>{{ p.title }}</span> <em>(đang đọc)</em>
+      {%- else -%}
+        <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+      {%- endif -%}
+    </li>
+    {%- endfor %}
+  </ol>
+  <a class="series-all" href="{{ '/loat-bai/' | relative_url }}#{{ page.series | slugify: 'latin' }}">Xem tất cả loạt bài →</a>
+</details>
+{%- endif -%}

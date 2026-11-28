@@ -1,0 +1,40 @@
+---
+layout: default
+title: Loạt bài
+permalink: /loat-bai/
+---
+<header class="section-head">
+  <p class="section-kicker">Loạt bài</p>
+  <h1>Các loạt bài hướng dẫn</h1>
+  <p>Những bài viết theo chuỗi, nên đọc theo thứ tự từ phần 1.</p>
+</header>
+
+{% assign with_series = site.posts | where_exp: "p", "p.series" %}
+{% assign groups = with_series | group_by: "series" %}
+{% if groups.size > 0 %}
+  {% for g in groups %}
+    {% assign items = g.items | sort: "date" %}
+    {% assign first = items | first %}
+    {% assign last = items | last %}
+    {% assign cat = first.categories | first %}
+    <section class="series-card" id="{{ g.name | slugify: 'latin' }}">
+      <div class="series-card-head">
+        <h2>{{ g.name }}</h2>
+        <span class="count">{{ g.size }} phần</span>
+      </div>
+      <p class="meta">
+        {% if site.data.categories[cat] %}<a href="{{ '/danh-muc/' | append: cat | append: '/' | relative_url }}">{{ site.data.categories[cat].name }}</a> · {% endif %}
+        Cập nhật {{ last.date | date: "%d/%m/%Y" }}
+      </p>
+      <ol>
+        {% for p in items %}
+          <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <time>{{ p.date | date: "%d/%m/%Y" }}</time></li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endfor %}
+{% else %}
+  <div class="series-card">
+    <p class="empty">Chưa có loạt bài nào. Thêm dòng <code>series: "Tên loạt bài"</code> vào phần đầu các bài cùng chuỗi, chúng sẽ hiện ở đây.</p>
+  </div>
+{% endif %}

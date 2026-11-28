@@ -1,0 +1,30 @@
+---
+layout: default
+title: Trang chủ
+---
+<div class="post-list">
+  {% for p in paginator.posts %}
+    {% include post-card.html post=p %}
+  {% endfor %}
+</div>
+
+{% if paginator.total_pages > 1 %}
+<nav class="pagination" aria-label="Phân trang">
+  <span class="page-info">Trang {{ paginator.page }} / {{ paginator.total_pages }}</span>
+  {% if paginator.previous_page %}
+    <a href="{{ paginator.previous_page_path | relative_url }}">« Trước</a>
+  {% endif %}
+  {% for n in (1..paginator.total_pages) %}
+    {% if n == paginator.page %}
+      <span class="current">{{ n }}</span>
+    {% elsif n == 1 %}
+      <a href="{{ '/' | relative_url }}">1</a>
+    {% else %}
+      <a href="{{ site.paginate_path | relative_url | replace: ':num', n }}">{{ n }}</a>
+    {% endif %}
+  {% endfor %}
+  {% if paginator.next_page %}
+    <a href="{{ paginator.next_page_path | relative_url }}">Sau »</a>
+  {% endif %}
+</nav>
+{% endif %}

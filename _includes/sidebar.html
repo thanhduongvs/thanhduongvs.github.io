@@ -1,0 +1,75 @@
+<aside class="sidebar" aria-label="Thanh bên">
+
+  <section class="widget widget-about">
+    <img class="avatar" src="{{ '/assets/img/avatar.svg' | relative_url }}" alt="" width="64" height="64">
+    <div>
+      <h3 class="widget-title-inline">{{ site.author }}</h3>
+      <p>{{ site.description }}</p>
+      <a href="{{ '/gioi-thieu/' | relative_url }}">Giới thiệu →</a>
+    </div>
+  </section>
+
+  <section class="widget">
+    <h3 class="widget-title">Tìm kiếm</h3>
+    <form action="{{ '/tim-kiem/' | relative_url }}" method="get" role="search" class="side-search">
+      <input type="search" name="q" placeholder="Nhập từ khoá…" aria-label="Từ khoá">
+      <button type="submit">Tìm</button>
+    </form>
+  </section>
+
+  <section class="widget">
+    <h3 class="widget-title">Danh mục</h3>
+    <ul class="cat-list">
+      {% for cat in site.data.categories %}
+        {% assign key = cat[0] %}
+        {% assign n = site.categories[key] | size %}
+        <li>
+          <a href="{{ '/danh-muc/' | append: key | append: '/' | relative_url }}">{{ cat[1].name }}</a>
+          <span class="count">{{ n }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {% assign side_series = site.posts | where_exp: "p", "p.series" | group_by: "series" %}
+  {% if side_series.size > 0 %}
+  <section class="widget">
+    <h3 class="widget-title">Loạt bài</h3>
+    <ul class="cat-list">
+      {% for g in side_series limit: 8 %}
+        <li>
+          <a href="{{ '/loat-bai/' | relative_url }}#{{ g.name | slugify: 'latin' }}">{{ g.name }}</a>
+          <span class="count">{{ g.size }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section class="widget">
+    <h3 class="widget-title">Bài mới</h3>
+    <ul class="recent-list">
+      {% for p in site.posts limit: 5 %}
+        <li>
+          <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+          <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%d/%m/%Y" }}</time>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="widget">
+    <h3 class="widget-title">Lưu trữ</h3>
+    {% assign months = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m'" %}
+    <ul class="archive-list">
+      {% for m in months limit: 12 %}
+        {% assign first = m.items | first %}
+        <li>
+          <a href="{{ '/luu-tru/' | relative_url }}#thang-{{ m.name }}">Tháng {{ first.date | date: "%m/%Y" }}</a>
+          <span class="count">{{ m.size }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+</aside>

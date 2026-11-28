@@ -1,0 +1,72 @@
+---
+layout: default
+---
+{% assign words = content | strip_html | number_of_words %}
+{% assign mins = words | divided_by: 250 | plus: 1 %}
+<article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+  <header class="post-header">
+    <div class="crumbs">
+      <a href="{{ '/' | relative_url }}">Trang chủ</a><span class="sep">/</span>
+      {% for c in page.categories %}
+        {% assign info = site.data.categories[c] %}
+        <a href="{{ '/danh-muc/' | append: c | append: '/' | relative_url }}">{% if info %}{{ info.name }}{% else %}{{ c }}{% endif %}</a>{% unless forloop.last %}<span class="sep">/</span>{% endunless %}
+      {% endfor %}
+    </div>
+    <h1 class="post-title" itemprop="headline">{{ page.title }}</h1>
+    <div class="meta">
+      <span itemprop="author">{{ page.author | default: site.author }}</span>
+      <span class="dot">·</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%d/%m/%Y" }}</time>
+      {% if page.last_modified_at %}
+        <span class="dot">·</span>
+        <span>Cập nhật {{ page.last_modified_at | date: "%d/%m/%Y" }}</span>
+      {% endif %}
+      <span class="dot">·</span>
+      <span>{{ mins }} phút đọc</span>
+      {% include page-views.html url=page.url %}
+      {% include comment-link.html post=page %}
+    </div>
+  </header>
+
+  {% include series-box.html %}
+
+  {% if page.image %}
+    <img class="post-hero" src="{{ page.image | relative_url }}" alt="">
+  {% endif %}
+
+  <div class="post-content" itemprop="articleBody">
+    {{ content }}
+  </div>
+
+  {% if page.tags and page.tags.size > 0 %}
+  <div class="tags">
+    {% for t in page.tags %}<span class="tag">#{{ t }}</span>{% endfor %}
+  </div>
+  {% endif %}
+
+  <nav class="post-nav" aria-label="Bài trước / sau">
+    {% if page.previous %}
+      <a class="prev" href="{{ page.previous.url | relative_url }}"><small>← Bài trước</small>{{ page.previous.title }}</a>
+    {% else %}<span></span>{% endif %}
+    {% if page.next %}
+      <a class="next" href="{{ page.next.url | relative_url }}"><small>Bài sau →</small>{{ page.next.title }}</a>
+    {% endif %}
+  </nav>
+
+  {% assign main_cat = page.categories | first %}
+  {% if main_cat %}
+    {% assign related = site.categories[main_cat] | where_exp: "p", "p.url != page.url" %}
+    {% if related.size > 0 %}
+    <section class="related">
+      <h2>Cùng chủ đề</h2>
+      <ul>
+        {% for p in related limit: 4 %}
+          <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <time>{{ p.date | date: "%d/%m/%Y" }}</time></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  {% endif %}
+
+  {% include comments.html %}
+</article>

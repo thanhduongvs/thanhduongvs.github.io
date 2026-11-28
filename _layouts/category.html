@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{% assign info = site.data.categories[page.category] %}
+{% assign posts = site.categories[page.category] %}
+<header class="section-head">
+  <p class="section-kicker">Danh mục</p>
+  <h1>{% if info %}{{ info.name }}{% else %}{{ page.category }}{% endif %}</h1>
+  {% if info.description %}<p>{{ info.description }}</p>{% endif %}
+</header>
+
+{% if posts and posts.size > 0 %}
+  <div class="post-list">
+    {% for p in posts %}
+      {% include post-card.html post=p %}
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="empty">Chưa có bài nào trong danh mục này.</p>
+{% endif %}

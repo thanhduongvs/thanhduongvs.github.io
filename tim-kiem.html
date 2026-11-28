@@ -1,0 +1,20 @@
+---
+layout: default
+title: Tìm kiếm
+permalink: /tim-kiem/
+sitemap: false
+---
+<header class="section-head">
+  <p class="section-kicker">Tìm kiếm</p>
+  <h1>Tìm bài viết</h1>
+</header>
+
+<form class="search-page-form" role="search" onsubmit="return false">
+  <input id="search-input" type="search" placeholder="Ví dụ: TIA, flip-flop, ED052TC4… (gõ không dấu cũng được)" autofocus aria-label="Từ khoá">
+</form>
+<p id="search-status" class="search-status"></p>
+<ul id="search-results" class="search-results"></ul>
+
+<script>
+  window.SEARCH_INDEX_URL = "{{ '/search.json' | relative_url }}";
+</script>

@@ -1,7 +1,91 @@
+# ============================================================
+#  Cấu hình blog — sửa các dòng có dấu  <-- SỬA
+# ============================================================
 
-title: Thanh Duong
-description: Linux và MCU
-url: "https://thanhduongvs.github.io"
-remote_theme: just-the-docs/just-the-docs
-color_scheme: dark
-encoding: utf-8
+title: "Ghi chép phần cứng"                         # <-- SỬA: tên blog
+tagline: "STM32 · ESP32 · Zephyr · PCB · Embedded Linux · Yocto"   # <-- SỬA: dòng mô tả ngắn dưới tên
+description: "Ghi chép về vi điều khiển STM32/ESP32, Zephyr RTOS, thiết kế PCB, Embedded Linux và Yocto."
+author: "Thanh Duong"                           # <-- SỬA
+github_username: "tenban"                           # <-- SỬA: tên tài khoản GitHub
+email: ""                                           # tuỳ chọn
+
+# Nếu repo tên là  tenban.github.io  → để baseurl: ""
+# Nếu repo tên khác, ví dụ  blog     → baseurl: "/blog"
+url: "https://thanhduongvs.github.io"                     # <-- SỬA
+baseurl: ""                                         # <-- SỬA nếu cần
+
+lang: vi
+timezone: Asia/Ho_Chi_Minh
+
+# ---------- Bài viết ----------
+permalink: /:year/:month/:title/
+excerpt_separator: "<!--more-->"
+paginate: 6                     # số bài mỗi trang chủ
+paginate_path: "/trang/:num/"
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+
+plugins:
+  - jekyll-paginate
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+# ---------- Bình luận ----------
+# provider: "giscus"  → miễn phí, không quảng cáo, người đọc đăng nhập GitHub để bình luận.
+#                        Bình luận lưu trong tab Discussions của repo.
+# provider: "disqus"  → người đọc đăng nhập Google/Facebook/X hoặc bình luận khách.
+#                        Gói miễn phí có quảng cáo. Hiện số bình luận trên trang chủ.
+# provider: ""        → tắt bình luận.
+# Hướng dẫn lấy các giá trị: xem README.md, mục 5.
+comments:
+  provider: "giscus"                 # <-- SỬA: "giscus" | "disqus" | ""
+  giscus:
+    repo: ""                         # <-- SỬA: ví dụ "tenban/tenban.github.io"
+    repo_id: ""                      # <-- SỬA: dạng "R_kgDO..."
+    category: "Announcements"
+    category_id: ""                  # <-- SỬA: dạng "DIC_kwDO..."
+    light_theme: "light"
+    dark_theme: "transparent_dark"
+    reactions: true                  # nút cảm xúc (👍 ❤️ 🎉) dưới bài
+  disqus:
+    shortname: ""                    # <-- SỬA nếu dùng Disqus: ví dụ "ghichepphancung"
+
+# ---------- Thống kê lượt truy cập ----------
+# GoatCounter: miễn phí cho blog cá nhân, không dùng cookie, có trang thống kê
+# (lượt xem, trang phổ biến, nguồn truy cập, quốc gia, trình duyệt).
+# Đăng ký ở https://www.goatcounter.com → mã site là phần trước ".goatcounter.com".
+# Cloudflare Web Analytics: miễn phí, không cookie; lấy token ở dash.cloudflare.com.
+# Để trống thì tắt. Hướng dẫn: README.md, mục 9.
+analytics:
+  goatcounter: ""            # <-- SỬA: ví dụ "embeddednotes" (= embeddednotes.goatcounter.com)
+  show_views: true           # hiện "N lượt xem" trên bài, thẻ bài và tổng ở chân trang
+  cloudflare_token: ""       # tuỳ chọn
+
+# ---------- Mặc định cho mọi bài ----------
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      comments: true
+  - scope:
+      path: ""
+    values:
+      layout: page
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle

@@ -1,0 +1,12 @@
+{%- include comments-enabled.html -%}
+{%- if comments_on and include.post.comments != false -%}
+<span class="dot">·</span>
+<span class="comment-link">
+  <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M2 2.5A1.5 1.5 0 013.5 1h9A1.5 1.5 0 0114 2.5v7a1.5 1.5 0 01-1.5 1.5H7l-3.2 2.7A.5.5 0 013 13.3V11A1.5 1.5 0 012 9.5v-7z"/></svg>
+  {%- if site.comments.provider == "disqus" %}
+  <a href="{{ include.post.url | relative_url }}#disqus_thread" data-disqus-identifier="{{ include.post.url }}">Bình luận</a>
+  {%- else %}
+  <a href="{{ include.post.url | relative_url }}#binh-luan">Bình luận</a>
+  {%- endif %}
+</span>
+{%- endif -%}

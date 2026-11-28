@@ -1,0 +1,12 @@
+{%- comment -%} Đặt biến comments_on = true nếu bình luận đã cấu hình xong. Dùng: include rồi đọc comments_on {%- endcomment -%}
+{%- assign c_cfg = site.comments -%}
+{%- assign c_g_repo = c_cfg.giscus.repo | default: "" -%}
+{%- assign c_g_id = c_cfg.giscus.repo_id | default: "" -%}
+{%- assign c_g_cat = c_cfg.giscus.category_id | default: "" -%}
+{%- assign c_d_name = c_cfg.disqus.shortname | default: "" -%}
+{%- assign comments_on = false -%}
+{%- if c_cfg.provider == "giscus" and c_g_repo != "" and c_g_id != "" and c_g_cat != "" -%}
+  {%- assign comments_on = true -%}
+{%- elsif c_cfg.provider == "disqus" and c_d_name != "" -%}
+  {%- assign comments_on = true -%}
+{%- endif -%}

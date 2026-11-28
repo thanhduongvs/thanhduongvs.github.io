@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'vi' }}">
+{% include head.html %}
+<body>
+  {% include topbar.html %}
+  {% include header.html %}
+  <div class="wrap layout">
+    <main id="noi-dung" class="main">
+      {{ content }}
+    </main>
+    {% include sidebar.html %}
+  </div>
+  {% include footer.html %}
+  {% include analytics.html %}
+  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Menu trên cùng. Thêm / bớt / đổi thứ tự tuỳ ý.
+- title: "Trang chủ"
+  url: /
+- title: "STM32"
+  url: /danh-muc/stm32/
+- title: "ESP32"
+  url: /danh-muc/esp32/
+- title: "Zephyr"
+  url: /danh-muc/zephyr/
+- title: "PCB"
+  url: /danh-muc/pcb/
+- title: "Embedded Linux"
+  url: /danh-muc/embedded-linux/
+- title: "Yocto"
+  url: /danh-muc/yocto/
+- title: "Loạt bài"
+  url: /loat-bai/
+- title: "Giới thiệu"
+  url: /gioi-thieu/
