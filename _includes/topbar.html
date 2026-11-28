@@ -6,19 +6,25 @@
     </button>
     <ul class="nav" id="menu-chinh">
       {% for item in site.data.navigation %}
-        {% assign item_url = item.url | relative_url %}
-        {% assign active = false %}
-        {% if item.url == '/' %}
-          {% if page.url == '/' or page.url contains '/trang/' %}{% assign active = true %}{% endif %}
-        {% elsif page.url contains item.url %}
-          {% assign active = true %}
-        {% elsif page.categories and item.url contains '/danh-muc/' %}
-          {% for c in page.categories %}
-            {% assign cat_url = '/danh-muc/' | append: c | append: '/' %}
-            {% if cat_url == item.url %}{% assign active = true %}{% endif %}
-          {% endfor %}
+        {% include nav-active.html url=item.url %}
+        {% assign item_active = nav_active %}
+        {% for child in item.children %}
+          {% include nav-active.html url=child.url %}
+          {% if nav_active %}{% assign item_active = true %}{% endif %}
+        {% endfor %}
+        {% if item.children and item.children.size > 0 %}
+        <li class="has-sub">
+          <a href="{{ item.url | relative_url }}"{% if item_active %} class="active"{% endif %}>{{ item.title }}</a>
+          <ul class="sub-nav">
+            {% for child in item.children %}
+              {% include nav-active.html url=child.url %}
+              <li><a href="{{ child.url | relative_url }}"{% if nav_active %} class="active" aria-current="page"{% endif %}>{{ child.title }}</a></li>
+            {% endfor %}
+          </ul>
+        </li>
+        {% else %}
+        <li><a href="{{ item.url | relative_url }}"{% if item_active %} class="active" aria-current="page"{% endif %}>{{ item.title }}</a></li>
         {% endif %}
-        <li><a href="{{ item_url }}"{% if active %} class="active" aria-current="page"{% endif %}>{{ item.title }}</a></li>
       {% endfor %}
     </ul>
     <button class="theme-toggle" type="button" aria-label="Chuyển giao diện sáng / tối" title="Sáng / Tối">

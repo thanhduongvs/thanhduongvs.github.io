@@ -3,7 +3,10 @@
 #   NĂM-THÁNG-NGÀY-ten-khong-dau.md   (ví dụ 2026-12-01-uart-dma-stm32.md)
 # Bài trong _drafts/ KHÔNG hiện lên blog.
 title: "Tiêu đề bài viết"
-categories: [zephyr]           # một hoặc nhiều: stm32, esp32, zephyr, pcb, embedded-linux, yocto
+categories: [zephyr]           # một hoặc nhiều khoá trong _data/categories.yml:
+                               #   MCU: stm32, nxp, esp32 · RTOS: zephyr, freertos
+                               #   Embedded: embedded-linux, embedded-android, yocto
+                               #   PCB: pcb, kicad, easyeda · khác: project, game
 # series: "Học Zephyr RTOS từ đầu"   # tuỳ chọn: các bài cùng tên series thành một loạt bài
 tags: [devicetree, UART]
 description: "Một hai câu tóm tắt, hiện ở trang chủ và khi chia sẻ link."

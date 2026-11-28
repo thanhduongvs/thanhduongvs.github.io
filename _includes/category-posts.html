@@ -1,0 +1,15 @@
+{%- comment -%}
+  Gom bài của một danh mục và mọi danh mục con (khai báo bằng "children:" trong _data/categories.yml).
+  Dùng: include category-posts.html key="mcu"   →   đọc biến cat_posts (mới nhất trước)
+{%- endcomment -%}
+{%- assign cp_info = site.data.categories[include.key] -%}
+{%- assign cat_posts = "" | split: "" -%}
+{%- if site.categories[include.key] -%}
+  {%- assign cat_posts = cat_posts | concat: site.categories[include.key] -%}
+{%- endif -%}
+{%- for cp_child in cp_info.children -%}
+  {%- if site.categories[cp_child] -%}
+    {%- assign cat_posts = cat_posts | concat: site.categories[cp_child] -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign cat_posts = cat_posts | uniq | sort: "date" | reverse -%}

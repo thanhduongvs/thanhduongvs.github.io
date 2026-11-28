@@ -1,24 +1,92 @@
 # Danh mục: khoá (dùng trong front matter bài viết) → tên hiển thị + mô tả.
 # Thứ tự ở đây = thứ tự trong thanh bên.
+#
+#   children: [a, b]   → danh mục cha; trang của nó gom bài của chính nó và mọi mục con
+#   parent: x          → danh mục con của x (thanh bên hiện thụt vào dưới x)
+#   thumb: ten.svg     → ảnh đại diện mặc định cho bài thuộc danh mục này (trong assets/img/).
+#                        Không có thì dùng thumb-default.svg.
+#
 # Muốn thêm danh mục mới:
-#   1) thêm một mục ở đây
-#   2) copy file danh-muc/stm32.md thành danh-muc/<khoa>.md và sửa "category:", "permalink:"
-#   3) (tuỳ chọn) thêm ảnh assets/img/thumb-<khoa>.svg và mục menu trong navigation.yml
+#   1) thêm một mục ở đây (nếu là mục con: thêm "parent:" và thêm khoá vào "children:" của mục cha)
+#   2) copy file danh-muc/stm32.md thành danh-muc/<khoa>.md và sửa "title:", "category:", "permalink:"
+#   3) thêm vào menu trong _data/navigation.yml
+
+# ---------- MCU ----------
+mcu:
+  name: "MCU"
+  description: "Vi điều khiển: STM32, NXP, ESP32 — ngoại vi, DMA, ngắt, tiết kiệm năng lượng, firmware."
+  children: [stm32, nxp, esp32]
 stm32:
   name: "STM32"
+  parent: mcu
+  thumb: thumb-stm32.svg
   description: "Vi điều khiển STM32: HAL/LL, ngoại vi, DMA, ngắt, thiết kế board và firmware."
+nxp:
+  name: "NXP"
+  parent: mcu
+  description: "Vi điều khiển NXP (LPC, Kinetis, i.MX RT): MCUXpresso SDK, ngoại vi, board."
 esp32:
   name: "ESP32"
+  parent: mcu
+  thumb: thumb-esp32.svg
   description: "ESP32 / ESP32-S3: ESP-IDF, Wi-Fi, BLE, gán chân, tiết kiệm năng lượng."
+
+# ---------- RTOS ----------
+rtos:
+  name: "RTOS"
+  description: "Hệ điều hành thời gian thực: Zephyr RTOS và FreeRTOS."
+  children: [zephyr, freertos]
 zephyr:
   name: "Zephyr RTOS"
+  parent: rtos
+  thumb: thumb-zephyr.svg
   description: "Zephyr RTOS: west, devicetree, Kconfig, driver, thread và đồng bộ."
-pcb:
-  name: "PCB & phần cứng"
-  description: "Schematic, PCB layout, chọn linh kiện, mạch nguồn, EMC/ESD và review thiết kế."
+freertos:
+  name: "FreeRTOS"
+  parent: rtos
+  description: "FreeRTOS: task, queue, semaphore, timer, cấu hình FreeRTOSConfig.h."
+
+# ---------- Embedded ----------
+embedded:
+  name: "Embedded"
+  description: "Hệ thống nhúng chạy hệ điều hành: Embedded Linux, Embedded Android, Yocto."
+  children: [embedded-linux, embedded-android, yocto]
 embedded-linux:
   name: "Embedded Linux"
+  parent: embedded
+  thumb: thumb-embedded-linux.svg
   description: "Linux nhúng: bootloader, kernel, device tree, driver, rootfs."
+embedded-android:
+  name: "Embedded Android"
+  parent: embedded
+  description: "Android nhúng: AOSP, BSP, HAL, build và tuỳ biến cho board."
 yocto:
   name: "Yocto"
+  parent: embedded
+  thumb: thumb-yocto.svg
   description: "Yocto Project: layer, recipe, BitBake, BSP, image và SDK."
+
+# ---------- PCB ----------
+pcb:
+  name: "PCB"
+  thumb: thumb-pcb.svg
+  description: "Schematic, PCB layout, chọn linh kiện, mạch nguồn, EMC/ESD và review thiết kế."
+  children: [kicad, easyeda]
+kicad:
+  name: "KiCad"
+  parent: pcb
+  thumb: thumb-pcb.svg
+  description: "Vẽ schematic và layout với KiCad: thư viện, footprint, quy tắc thiết kế, xuất file sản xuất."
+easyeda:
+  name: "EasyEDA"
+  parent: pcb
+  thumb: thumb-pcb.svg
+  description: "Thiết kế mạch với EasyEDA và đặt hàng JLCPCB / LCSC."
+
+# ---------- Khác ----------
+project:
+  name: "Project"
+  description: "Các dự án hoàn chỉnh: từ ý tưởng, phần cứng, firmware đến sản phẩm."
+game:
+  name: "Game"
+  description: "Game và giải trí trên phần cứng nhúng."

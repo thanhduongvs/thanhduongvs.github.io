@@ -144,6 +144,26 @@
     });
   }
 
+  // Menu thả xuống trên màn cảm ứng rộng (máy tính bảng): chạm lần đầu để mở, chạm lần hai để vào trang
+  var subLinks = document.querySelectorAll('.nav > li.has-sub > a');
+  var noHover = window.matchMedia && window.matchMedia('(hover: none)').matches;
+  var closeSubs = function (except) {
+    document.querySelectorAll('.nav > li.has-sub.open').forEach(function (li) { if (li !== except) li.classList.remove('open'); });
+  };
+  subLinks.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!noHover || window.innerWidth <= 760) return;
+      var li = a.parentNode;
+      if (!li.classList.contains('open')) { e.preventDefault(); closeSubs(li); li.classList.add('open'); }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.nav')) closeSubs(null);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeSubs(null); if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.sub-nav')) document.activeElement.blur(); }
+  });
+
   // Nút lên đầu trang
   var top = document.querySelector('.to-top');
   if (top) {

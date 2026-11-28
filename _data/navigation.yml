@@ -1,19 +1,43 @@
 # Menu trên cùng. Thêm / bớt / đổi thứ tự tuỳ ý.
-- title: "Trang chủ"
+# Mục có "children:" sẽ thành menu thả xuống (máy tính: rê chuột vào; điện thoại: hiện thụt vào bên dưới).
+# Bấm vào mục cha (MCU, RTOS…) sẽ mở trang gom bài của tất cả mục con.
+- title: "Home"
   url: /
-- title: "STM32"
-  url: /danh-muc/stm32/
-- title: "ESP32"
-  url: /danh-muc/esp32/
-- title: "Zephyr"
-  url: /danh-muc/zephyr/
+- title: "MCU"
+  url: /danh-muc/mcu/
+  children:
+    - title: "STM32"
+      url: /danh-muc/stm32/
+    - title: "NXP"
+      url: /danh-muc/nxp/
+    - title: "ESP32"
+      url: /danh-muc/esp32/
+- title: "RTOS"
+  url: /danh-muc/rtos/
+  children:
+    - title: "Zephyr RTOS"
+      url: /danh-muc/zephyr/
+    - title: "FreeRTOS"
+      url: /danh-muc/freertos/
+- title: "Embedded"
+  url: /danh-muc/embedded/
+  children:
+    - title: "Embedded Linux"
+      url: /danh-muc/embedded-linux/
+    - title: "Embedded Android"
+      url: /danh-muc/embedded-android/
+    - title: "Yocto"
+      url: /danh-muc/yocto/
 - title: "PCB"
   url: /danh-muc/pcb/
-- title: "Embedded Linux"
-  url: /danh-muc/embedded-linux/
-- title: "Yocto"
-  url: /danh-muc/yocto/
-- title: "Loạt bài"
-  url: /loat-bai/
-- title: "Giới thiệu"
+  children:
+    - title: "KiCad"
+      url: /danh-muc/kicad/
+    - title: "EasyEDA"
+      url: /danh-muc/easyeda/
+- title: "Project"
+  url: /danh-muc/project/
+- title: "Game"
+  url: /danh-muc/game/
+- title: "About"
   url: /gioi-thieu/

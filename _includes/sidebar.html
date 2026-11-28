@@ -19,14 +19,30 @@
 
   <section class="widget">
     <h3 class="widget-title">Danh mục</h3>
-    <ul class="cat-list">
+    <ul class="cat-list cat-tree">
       {% for cat in site.data.categories %}
         {% assign key = cat[0] %}
-        {% assign n = site.categories[key] | size %}
-        <li>
-          <a href="{{ '/danh-muc/' | append: key | append: '/' | relative_url }}">{{ cat[1].name }}</a>
-          <span class="count">{{ n }}</span>
-        </li>
+        {% assign info = cat[1] %}
+        {% unless info.parent %}
+          {% include category-posts.html key=key %}
+          <li{% if info.children %} class="has-sub"{% endif %}>
+            <span class="cat-row">
+              <a href="{{ '/danh-muc/' | append: key | append: '/' | relative_url }}">{{ info.name }}</a>
+              <span class="count">{{ cat_posts.size }}</span>
+            </span>
+            {% if info.children %}
+            <ul class="cat-sub">
+              {% for k in info.children %}
+                {% assign sub = site.data.categories[k] %}
+                <li>
+                  <a href="{{ '/danh-muc/' | append: k | append: '/' | relative_url }}">{% if sub %}{{ sub.name }}{% else %}{{ k }}{% endif %}</a>
+                  <span class="count">{{ site.categories[k] | size }}</span>
+                </li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+          </li>
+        {% endunless %}
       {% endfor %}
     </ul>
   </section>

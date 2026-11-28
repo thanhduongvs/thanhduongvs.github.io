@@ -36,7 +36,7 @@ Các chỗ khác:
 
 | Muốn sửa | File |
 |---|---|
-| Menu trên cùng | `_data/navigation.yml` |
+| Menu trên cùng (có menu thả xuống qua `children:`) | `_data/navigation.yml` |
 | Danh mục | `_data/categories.yml` + `danh-muc/*.md` |
 | Trang giới thiệu | `gioi-thieu.md` |
 | Logo, ảnh đại diện | `assets/img/logo.svg`, `assets/img/avatar.svg` (thay bằng file PNG/JPG thì sửa tên trong `_includes/header.html`, `_includes/sidebar.html`) |
@@ -62,16 +62,18 @@ Viết bài ngay trên trình duyệt: trong repo bấm phím **`.`** để mở
 
 ## 4. Danh mục và loạt bài
 
-Danh mục có sẵn (khoá dùng trong `categories:` của bài):
+Danh mục có sẵn (khoá dùng trong `categories:` của bài). Danh mục chia theo nhóm giống menu trên cùng; trang của nhóm (ví dụ `/danh-muc/mcu/`) gom bài của mọi mục con:
 
-| Khoá | Tên hiển thị | Viết về |
+| Nhóm (menu) | Khoá | Tên hiển thị |
 |---|---|---|
-| `stm32` | STM32 | HAL/LL, ngoại vi, DMA, ngắt, board |
-| `esp32` | ESP32 | ESP-IDF, Wi-Fi, BLE, năng lượng |
-| `zephyr` | Zephyr RTOS | west, devicetree, Kconfig, driver |
-| `pcb` | PCB & phần cứng | schematic, layout, nguồn, EMC/ESD, review |
-| `embedded-linux` | Embedded Linux | U-Boot, kernel, device tree, driver, rootfs |
-| `yocto` | Yocto | layer, recipe, BitBake, BSP, SDK |
+| MCU (`mcu`) | `stm32`, `nxp`, `esp32` | STM32, NXP, ESP32 |
+| RTOS (`rtos`) | `zephyr`, `freertos` | Zephyr RTOS, FreeRTOS |
+| Embedded (`embedded`) | `embedded-linux`, `embedded-android`, `yocto` | Embedded Linux, Embedded Android, Yocto |
+| PCB (`pcb`) | `kicad`, `easyeda` | KiCad, EasyEDA |
+| Project | `project` | Project |
+| Game | `game` | Game |
+
+Bài có thể gắn thẳng vào nhóm (ví dụ `pcb`) hoặc vào mục con (ví dụ `kicad`). Bài gắn `kicad` sẽ hiện ở cả trang KiCad lẫn trang PCB.
 
 Một bài có thể thuộc nhiều danh mục, ví dụ `categories: [zephyr, stm32]`. Danh mục đầu tiên quyết định ảnh đại diện mặc định.
 
@@ -92,15 +94,22 @@ Tên loạt bài phải gõ **giống hệt nhau** ở mọi bài (kể cả d�
 
 ### Thêm danh mục mới
 
-1. Thêm vào `_data/categories.yml`, ví dụ:
+1. Thêm vào `_data/categories.yml`, ví dụ một mục con mới của MCU:
    ```yaml
-   kicad:
-     name: "KiCad"
-     description: "Mẹo vẽ mạch và layout với KiCad."
+   rp2040:
+     name: "RP2040"
+     parent: mcu
+     description: "Raspberry Pi RP2040 / RP2350: PIO, SDK, board."
    ```
-2. Copy `danh-muc/stm32.md` thành `danh-muc/kicad.md`, sửa `title`, `category: kicad`, `permalink: /danh-muc/kicad/`.
-3. (Tuỳ chọn) thêm vào menu `_data/navigation.yml` và ảnh `assets/img/thumb-kicad.svg`.
-4. Dùng trong bài: `categories: [kicad]`.
+   rồi thêm `rp2040` vào dòng `children:` của `mcu`. (Danh mục độc lập thì bỏ `parent:`.)
+2. Copy `danh-muc/stm32.md` thành `danh-muc/rp2040.md`, sửa `title`, `category: rp2040`, `permalink: /danh-muc/rp2040/`.
+3. Thêm vào menu `_data/navigation.yml`, dưới `children:` của MCU:
+   ```yaml
+       - title: "RP2040"
+         url: /danh-muc/rp2040/
+   ```
+4. (Tuỳ chọn) ảnh đại diện mặc định: thêm `assets/img/thumb-rp2040.svg` và dòng `thumb: thumb-rp2040.svg` trong categories.yml.
+5. Dùng trong bài: `categories: [rp2040]`.
 
 ### Khối code
 

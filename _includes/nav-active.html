@@ -1,0 +1,15 @@
+{%- comment -%}
+  Đặt nav_active = true nếu trang hiện tại thuộc mục menu có đường dẫn include.url:
+  đang mở chính trang đó, hoặc bài viết có danh mục trỏ tới trang đó.
+{%- endcomment -%}
+{%- assign nav_active = false -%}
+{%- if include.url == '/' -%}
+  {%- if page.url == '/' or page.url contains '/trang/' -%}{%- assign nav_active = true -%}{%- endif -%}
+{%- elsif page.url contains include.url -%}
+  {%- assign nav_active = true -%}
+{%- elsif page.categories and include.url contains '/danh-muc/' -%}
+  {%- for na_c in page.categories -%}
+    {%- assign na_url = '/danh-muc/' | append: na_c | append: '/' -%}
+    {%- if na_url == include.url -%}{%- assign nav_active = true -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

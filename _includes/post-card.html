@@ -2,8 +2,8 @@
 {% assign first_cat = p.categories | first %}
 {% if p.image %}
   {% assign thumb = p.image | relative_url %}
-{% elsif first_cat %}
-  {% assign thumb = '/assets/img/thumb-' | append: first_cat | append: '.svg' | relative_url %}
+{% elsif site.data.categories[first_cat].thumb %}
+  {% assign thumb = '/assets/img/' | append: site.data.categories[first_cat].thumb | relative_url %}
 {% else %}
   {% assign thumb = '/assets/img/thumb-default.svg' | relative_url %}
 {% endif %}

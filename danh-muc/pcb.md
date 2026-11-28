@@ -1,6 +1,6 @@
 ---
 layout: category
-title: "PCB & phần cứng"
+title: "PCB"
 category: pcb
 permalink: /danh-muc/pcb/
 ---

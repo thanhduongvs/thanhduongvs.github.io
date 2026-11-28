@@ -2,16 +2,25 @@
 layout: default
 ---
 {% assign info = site.data.categories[page.category] %}
-{% assign posts = site.categories[page.category] %}
+{% include category-posts.html key=page.category %}
 <header class="section-head">
-  <p class="section-kicker">Danh mục</p>
+  <p class="section-kicker">Danh mục{% if info.parent and site.data.categories[info.parent] %} · <a href="{{ '/danh-muc/' | append: info.parent | append: '/' | relative_url }}">{{ site.data.categories[info.parent].name }}</a>{% endif %}</p>
   <h1>{% if info %}{{ info.name }}{% else %}{{ page.category }}{% endif %}</h1>
   {% if info.description %}<p>{{ info.description }}</p>{% endif %}
+  {% if info.children and info.children.size > 0 %}
+  <ul class="subcats">
+    {% for k in info.children %}
+      {% assign sub = site.data.categories[k] %}
+      {% assign sub_n = site.categories[k] | size %}
+      <li><a href="{{ '/danh-muc/' | append: k | append: '/' | relative_url }}">{% if sub %}{{ sub.name }}{% else %}{{ k }}{% endif %}<span class="count">{{ sub_n }}</span></a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
 </header>
 
-{% if posts and posts.size > 0 %}
+{% if cat_posts.size > 0 %}
   <div class="post-list">
-    {% for p in posts %}
+    {% for p in cat_posts %}
       {% include post-card.html post=p %}
     {% endfor %}
   </div>
